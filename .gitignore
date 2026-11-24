@@ -1,0 +1,9 @@
+# poids et données volumineuses (voir weights/README.md et docs/METHODE.md)
+weights/*.pt
+data/
+runs/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+studio/
