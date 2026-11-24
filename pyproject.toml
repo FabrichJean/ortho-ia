@@ -1,0 +1,17 @@
+[project]
+name = "ortho"
+version = "0.1.0"
+description = "Correction d'orthographe française et saisie assistée avec de petits modèles entraînés de zéro"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["torch>=2.2", "tokenizers>=0.15", "numpy>=1.26"]
+
+[project.scripts]
+ortho = "ortho.cli:main"
+
+[tool.setuptools]
+packages = ["ortho"]
+
+[tool.setuptools.package-data]
+ortho = ["data/*.json"]
