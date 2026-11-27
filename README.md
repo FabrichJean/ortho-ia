@@ -1,108 +1,54 @@
-# ortho
+# Ortho ✨
 
-<p><img src="app/logo.svg" alt="Symbole violet d’ortho" width="64"></p>
+<p align="center">
+  <img src="app/logo.svg" alt="Symbole violet d’Ortho" width="72">
+</p>
 
-Bradley Hand, incluse dans `app/fonts/`, signe le logo et les grands titres ; l’interface et les contrôles restent en sans-serif.
+<p align="center">
+  <strong>Le petit compagnon violet qui aide tes textes à trouver leur juste place.</strong><br>
+  Corrige, écris, entraîne ton modèle — tout reste sur ta machine.
+</p>
 
-Correction d'orthographe française et saisie assistée, avec **de petits modèles entraînés de zéro** (29,6 M de paramètres), qui tournent sur un ordinateur portable. Tout est local : aucun texte n'est envoyé nulle part.
+<p align="center">
+  <img src="docs/captures/accueil.png" alt="L’accueil d’Ortho, son éditeur et le guide rapide" width="100%">
+</p>
 
-- **Orthographe** : colle un texte, le correcteur propose des corrections (accents, fautes de frappe, homophones, accords, conjugaison, apostrophes oubliées), chacune avec son type et sa confiance, qu'on accepte ou annule une à une.
-- **Saisie assistée** : pendant que tu écris, le modèle propose la suite en gris (`Tab` pour l'accepter) et souligne les fautes au fur et à mesure.
+## Trois petits coups de pouce
 
-> Ce n'est **pas** un correcteur professionnel. Voir « Limites » et les mesures ci-dessous avant de s'y fier.
+- **Une relecture attentive** : Ortho repère des fautes d’orthographe et te propose des corrections que tu peux accepter ou refuser.
+- **Un coup de plume** : pendant que tu écris, la suite proposée apparaît en gris. Appuie sur `Tab` si elle te plaît.
+- **Un modèle à toi** : ajoute tes textes dans le Studio, entraîne une nouvelle version, puis compare-la avant de l’activer.
 
-## Installation
+<p align="center">
+  <img src="docs/captures/guide-rapide.png" alt="Le guide rapide : déposer ses textes, entraîner son modèle et préparer une version" width="100%">
+</p>
 
-Python ≥ 3.10 et PyTorch (le calcul utilise le GPU Apple `mps` s'il existe, sinon le processeur).
+## On se lance ?
+
+Il te faut Python 3.10 ou plus récent, ainsi que les fichiers du modèle. Depuis la racine du projet :
 
 ```bash
 python3 -m pip install -r requirements.txt
+python3 app/server.py
 ```
 
-Les poids ne sont pas dans le dépôt (≈ 240 Mo) : voir [`weights/README.md`](weights/README.md).
+Puis ouvre **http://127.0.0.1:8800/** dans ton navigateur.
 
-## Utilisation
+> Les poids du modèle ne sont pas inclus dans le dépôt. Consulte [`weights/README.md`](weights/README.md) pour savoir où les placer avant le premier lancement.
 
-```bash
-python -m ortho "Je suis alle au marche hier matin."          # → Je suis allé au marché hier matin.
-python -m ortho --details "Il faut que tu fasse attention."    # chaque correction, son type, son gain
-python -m ortho --next "La ville de Paris est "                # suites proposées
-python3 app/server.py                                          # démo web : http://127.0.0.1:8800/
-```
+## Tes textes restent chez toi 🔒
 
-```python
-import ortho
-c = ortho.load()
-texte, corrections = c.correct("Ils son partis sans dire au revoir a personne.")
-suites, _ = c.next_words("La ville de Paris est ")
-```
+Ortho fonctionne en local : les textes saisis et les données du Studio ne sont pas envoyés sur Internet. Entraîner ou préparer une publication ne partage rien automatiquement.
 
-## Studio : vos données, votre version
+## Petite note honnête
 
-Le bouton **Studio** de la démo web permet, sans écrire de code, de :
+Ortho est un projet expérimental, pas un correcteur professionnel. Il peut manquer une faute ou proposer une correction à vérifier — garde ton œil humain dans la boucle !
 
-1. **Déposer un dataset** (`.txt`, `.md`, `.jsonl`, `.json`, `.csv`) : soit du texte juste (pour enrichir le modèle), soit des **paires faute → correction** `{"wrong": "…", "right": "…"}` (vos vraies fautes). Le Studio compte textes et tokens, mesure la part de mots connus du lexique, repère les mots nouveaux et signale les jeux trop petits ou douteux.
-2. **Entraîner** une nouvelle version à partir d'une version existante : affinage du modèle de langage, enrichissement du lexique, réentraînement du juge. 20 % des paires (au moins 5) sont mises de côté pour l'évaluation et jamais apprises. La progression est suivie en direct (étapes, courbes de perte, temps restant) ; l'entraînement peut être arrêté.
-3. **Comparer, activer, publier** : chaque entraînement crée une version candidate (jamais d'écrasement), évaluée sur les mêmes jeux que la version active. L'activation est refusée en cas de régression nette (plus de 3 points de phrases exactes perdues, ou plus de 3 points de phrases justes modifiées) sauf si on force. **Publier** prépare un dossier `studio/releases/vN/` (poids, lexique, tokenizer, fiche modèle `MODEL_CARD.md`, `SHA256SUMS`) et rend la version définitive.
+## Pour les curieux
 
-**Rien n'est envoyé sur Internet** : publier = préparer le dossier ; le déposer sur Hugging Face, GitHub ou ailleurs reste une décision de l'utilisateur (voir [`docs/DONNEES.md`](docs/DONNEES.md) pour la licence des données). Tout est stocké dans `studio/` (ignoré par Git).
+- [Comment Ortho fonctionne, ses limites et ses mesures](docs/METHODE.md)
+- [D’où viennent les données et ce qu’il faut savoir avant de partager un modèle](docs/DONNEES.md)
+- [Les fichiers du modèle](weights/README.md)
+- [Licence du code](LICENSE)
 
-Limites : les jeux d'évaluation intégrés sont petits (70 + 300 phrases) ; sur un jeu de quelques dizaines de paires, les mesures « Vos paires » sont indicatives, pas probantes. Un entraînement occupe fortement la machine (≈ 1,5 s par pas de modèle de langage sur Apple M1 Pro) ; un autre entraînement en parallèle ralentit les deux et augmente l'usage du swap.
-
-## Comment ça marche (en bref)
-
-1. Des **règles** proposent des corrections candidates pour chaque mot suspect (accent, lettre manquante, homophone, accord, élision…). Aucune réécriture libre : le correcteur ne peut donc pas « inventer » du texte.
-2. Deux petits transformers **jugent** chaque candidat : un modèle de langage français (entraîné sur Wikipédia) et un « juge » affiné pour estimer P(phrase juste | phrase fautive).
-3. Une correction n'est appliquée que si le gain de plausibilité dépasse un seuil (coût de la faute + marge) : **sans gain net, on ne touche à rien**.
-4. Quelques règles à haute confiance (`tu` + verbe sans -s, `aujourd'hui`…) s'appliquent sans passer par le juge.
-
-Détails, essais qui ont échoué et choix : [`docs/METHODE.md`](docs/METHODE.md).
-
-## Mesures
-
-`python eval/bench.py --set <nom>` (jeux dans `eval/data/`). Poids : modèle de langage 20 000 pas + juge v4.
-
-| Jeu | Phrases | Phrases exactes | Fautes corrigées | Corrections justes |
-|---|---|---|---|---|
-| `indep2` (écrit à la main, 57 phrases fautives + 13 justes) | 70 | 84 % | 86 % | 99 % |
-| `dev` (fautes synthétiques, réglage) | 258 | 90 % | 95 % | 98 % |
-| `clean` (phrases déjà justes) | 300 | 97 % laissées intactes | – | – |
-
-À lire avec prudence :
-- **70 phrases, c'est peu** : la marge d'erreur est large (plusieurs points).
-- `indep2` a été écrit par l'auteur avec l'aide d'un assistant IA, pas par des locuteurs extérieurs, et ne reflète pas la distribution réelle des fautes.
-- Plusieurs règles (apostrophes, accord avec `tu`) ont été ajoutées après avoir constaté des échecs à la main ; elles ne sont pas évaluées sur un jeu neuf. `dev` a servi au réglage : ses chiffres sont optimistes.
-- Les jeux synthétiques (`dev`, `test`) sont fabriqués par le même générateur de fautes que celui de l'entraînement : ils mesurent surtout la fidélité à ce générateur.
-- Un jeu de phrases **réelles** (fautes de vraies personnes) reste à constituer : c'est le test qui manque.
-
-## Limites connues
-
-- Grammaire **locale** seulement : les accords à longue distance, la concordance des temps, la ponctuation et les majuscules ne sont pas traités.
-- Langue familière, SMS, noms propres rares et mots étrangers : fragile.
-- « tu mange » (sans -s) et « j'ai mange » → « mangé » ne sont pas corrigés ; un mot valide mais faux dans le contexte (`ou`/`où` ambigu…) peut passer.
-- Les suites proposées par le modèle sont souvent banales ou encyclopédiques (corpus = Wikipédia).
-- Le modèle est petit (29,6 M de paramètres) : il ne « comprend » pas le texte.
-
-## Reproduire l'entraînement
-
-Prévoir plusieurs heures de calcul et ≈ 10 Go de disque. Détails des commandes : [`docs/METHODE.md`](docs/METHODE.md#reproduire).
-
-```bash
-python train/fetch_data.py --url <parquet Wikipédia FR> --name wiki_fr_03   # corpus → data/text/
-python train/prepare.py --total-parts 151                                    # tokens → data/tok/
-python train/train_lm.py --preset small --out runs/lm                        # modèle de langage
-python train/export_weights.py runs/lm/ckpt.pt weights/lm.pt
-python train/build_eval.py                                                   # lexique + jeux synthétiques
-python train/train_judge.py --out runs/judge --steps 6000 --quot 0.35 --heavy 0.2 --multi 0.15 --agree 0.4 --apos 0.4
-python train/export_weights.py runs/judge/ckpt.pt weights/judge.pt
-```
-
-## Tests
-
-```bash
-python -m unittest discover -s tests -v     # les tests avec poids sont ignorés si weights/ est vide
-```
-
-## Données et licences
-
-Voir [`docs/DONNEES.md`](docs/DONNEES.md). Code : licence MIT (`LICENSE`). Les poids et le lexique dérivent de Wikipédia (CC BY-SA 3.0 / GFDL) : à lire avant toute redistribution.
+<p align="center"><em>À toi les idées. Ortho surveille les coquilles. 💜</em></p>
