@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+<defs>
+ <linearGradient id="g" x1="35" y1="28" x2="190" y2="175" gradientUnits="userSpaceOnUse"><stop stop-color="#F0C7FF"/><stop offset=".48" stop-color="#B85BE8"/><stop offset="1" stop-color="#64218F"/></linearGradient>
+ <linearGradient id="paper" x1="72" y1="18" x2="170" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#F8E8FF"/><stop offset="1" stop-color="#A94AD4"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="119" cy="174" rx="78" ry="10" fill="#A83DDF" opacity=".16"/>
+<path d="M45 68a13 13 0 0 1 13-13h40l17 17h67a13 13 0 0 1 13 13v70a13 13 0 0 1-13 13H58a13 13 0 0 1-13-13V68Z" fill="url(#g)" opacity=".82" stroke="#EAC6FF" stroke-width="2"/>
+<path d="M63 48a12 12 0 0 1 12-12h35l15 15h38a12 12 0 0 1 12 12v86H63V48Z" fill="url(#paper)" stroke="#F3DFFF" stroke-width="2"/>
+<path d="M83 75h69M83 91h59M83 107h67M83 123h43" stroke="#71318F" stroke-width="6" stroke-linecap="round" opacity=".62"/>
+<path d="M147 112h42a11 11 0 0 1 11 11v37a11 11 0 0 1-11 11h-42a11 11 0 0 1-11-11v-37a11 11 0 0 1 11-11Z" fill="#351047" stroke="#DFA8FF" stroke-width="2" filter="url(#glow)"/>
+<path d="M168 150V126m0 0-9 9m9-9 9 9" stroke="#F8E9FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

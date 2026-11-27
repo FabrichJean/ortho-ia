@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+<defs>
+ <linearGradient id="body" x1="91" y1="24" x2="162" y2="154" gradientUnits="userSpaceOnUse"><stop stop-color="#F8E6FF"/><stop offset=".48" stop-color="#C06AE8"/><stop offset="1" stop-color="#69258F"/></linearGradient>
+ <linearGradient id="flame" x1="112" y1="132" x2="125" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF0FF"/><stop offset=".45" stop-color="#D46CFF"/><stop offset="1" stop-color="#7D2EB2" stop-opacity="0"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="121" cy="177" rx="65" ry="9" fill="#A83DDF" opacity=".16"/>
+<path d="M111 137c-8 19-7 34 4 48 12-12 18-26 17-43" fill="url(#flame)" filter="url(#glow)"/>
+<path d="M89 115c-16 3-29 17-34 39 20-3 34-12 43-27l-9-12Z" fill="#8A35B6" stroke="#E7BFFF" stroke-width="2"/>
+<path d="M144 116c16 3 28 17 32 39-19-3-33-12-42-27l10-12Z" fill="#8A35B6" stroke="#E7BFFF" stroke-width="2"/>
+<path d="M111 25c27 16 43 47 37 82l-27 35-30-29c-7-34 0-65 20-88Z" fill="url(#body)" stroke="#F0D5FF" stroke-width="2"/>
+<path d="M111 25c-20 23-27 54-20 88l30 29" fill="#8E3CB8" opacity=".42"/>
+<circle cx="119" cy="83" r="15" fill="#4A1B64" stroke="#F1D9FF" stroke-width="5" filter="url(#glow)"/>
+<path d="m94 107-19 19m55-19 19 19" stroke="#F3DFFF" stroke-width="4" stroke-linecap="round"/>
+</svg>
