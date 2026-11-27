@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="lavender" x1="92" y1="105" x2="393" y2="405" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F0C9F5"/>
+      <stop offset="0.48" stop-color="#D99BEA"/>
+      <stop offset="1" stop-color="#A94BC5"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="365" y1="105" x2="139" y2="408" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E9B8F1"/>
+      <stop offset="0.52" stop-color="#A94BC5"/>
+      <stop offset="1" stop-color="#35133F"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="330" y1="170" x2="174" y2="344" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B85ACD"/>
+      <stop offset="1" stop-color="#4B1C59"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Upper ribbon: broad lavender sweep -->
+  <path d="M256 62
+    C158 62 78 137 70 233
+    C65 293 91 347 135 383
+    C159 403 187 417 218 424
+    C249 431 280 429 309 419
+    C345 406 376 382 397 350
+    L350 304
+    C334 329 311 348 284 357
+    C242 371 196 359 166 329
+    C139 302 126 264 133 227
+    C144 166 196 124 257 124
+    C297 124 333 143 357 173
+    L405 128
+    C369 86 315 62 256 62Z" fill="url(#lavender)"/>
+
+  <!-- Lower folded ribbon, giving the loop its distinctive twist -->
+  <path d="M405 128
+    L357 173
+    C380 202 389 240 379 276
+    C366 326 322 364 269 370
+    C226 375 185 357 159 326
+    L112 372
+    C151 418 219 445 288 432
+    C368 417 428 357 441 281
+    C452 220 437 164 405 128Z" fill="url(#violet)"/>
+
+  <!-- Inner curved edge / folded shadow -->
+  <path d="M357 173
+    C333 143 297 124 257 124
+    C196 124 144 166 133 227
+    C126 264 139 302 166 329
+    C188 351 217 363 247 363
+    C214 348 195 321 191 290
+    C185 245 213 204 254 187
+    C290 172 329 177 357 201
+    C369 213 377 227 382 243
+    C382 216 373 191 357 173Z" fill="url(#inner)" opacity="0.92"/>
+</svg>
