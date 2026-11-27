@@ -1,6 +1,6 @@
 # Données et licences
 
-*Ce document décrit l'origine des données ; ce n'est pas un avis juridique. À faire relire avant toute publication des poids.*
+*Ce document décrit l'origine des données et la licence déclarée par l'auteur ; ce n'est pas un avis juridique.*
 
 | Élément | Origine | Licence indiquée |
 |---|---|---|
@@ -10,8 +10,10 @@
 | `eval/data/indep_test.jsonl`, `indep2_test.jsonl` | phrases rédigées pour le projet (aucun texte tiers) | à choisir par l'auteur |
 | `ortho/quotidien.py` | générateur de phrases (tables de conjugaison écrites à la main) | code du projet |
 | `ortho/data/tokenizer.json` | BPE appris sur les 20 premiers fichiers du corpus | dérivé du corpus |
-| Poids `lm.pt`, `judge.pt` | entraînés sur le corpus ci-dessus | **question ouverte** : les poids d'un modèle entraîné sur du texte CC BY-SA sont-ils soumis au partage dans les mêmes conditions ? Le droit n'est pas fixé ; décider consciemment et l'indiquer clairement |
+| Poids `lm.pt`, `judge.pt` | entraînés sur le corpus ci-dessus | CC BY-SA 4.0 (licence déclarée par l'auteur) |
 | Code | ce dépôt | MIT (`LICENSE`) |
+
+**Attribution des poids :** © 2026 Fabrich. Entraîné à partir des données de Wikipédia (wikipedia.org), sous licence CC BY-SA 4.0.
 
 ## Livres numérisés (optionnel)
 

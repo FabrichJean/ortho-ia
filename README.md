@@ -29,7 +29,7 @@ python3 app/server.py
 
 Puis ouvre **http://127.0.0.1:8800/** dans ton navigateur.
 
-> Les poids du modèle ne sont pas inclus dans le dépôt. Consulte [`weights/README.md`](weights/README.md) pour savoir où les placer avant le premier lancement.
+> Télécharge les poids du modèle depuis le [release v0.1.0](https://github.com/FabrichJean/ortho-ia/releases/tag/v0.1.0), puis consulte [`weights/README.md`](weights/README.md) pour les installer avant le premier lancement.
 
 ## Tes textes restent chez toi 🔒
 
