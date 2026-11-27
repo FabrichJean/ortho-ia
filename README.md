@@ -9,9 +9,7 @@
   Corrige, écris, entraîne ton modèle — tout reste sur ta machine.
 </p>
 
-<p align="center">
-  <img src="docs/captures/accueil.png" alt="L’accueil d’Ortho, son éditeur et le guide rapide" width="100%">
-</p>
+![L’accueil d’Ortho, son éditeur et le guide rapide](./docs/captures/accueil.png)
 
 ## Trois petits coups de pouce
 
@@ -19,9 +17,6 @@
 - **Un coup de plume** : pendant que tu écris, la suite proposée apparaît en gris. Appuie sur `Tab` si elle te plaît.
 - **Un modèle à toi** : ajoute tes textes dans le Studio, entraîne une nouvelle version, puis compare-la avant de l’activer.
 
-<p align="center">
-  <img src="docs/captures/guide-rapide.png" alt="Le guide rapide : déposer ses textes, entraîner son modèle et préparer une version" width="100%">
-</p>
 
 ## On se lance ?
 
