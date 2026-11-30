@@ -13,7 +13,7 @@ class Hybrid(Corrector):
     def __init__(self, alpha=1.5, beta=1.0, spell_ckpt=None, **kw):
         super().__init__(**kw)
         self.alpha, self.beta = alpha, beta
-        ck = torch.load(spell_ckpt or weights_path("judge.pt"), map_location="cpu")
+        ck = torch.load(spell_ckpt or weights_path("judge.pt"), map_location="cpu", weights_only=False)
         self.sp = GPT(GPTConfig(**ck["cfg"]))
         self.sp.load_state_dict(ck["model"])
         self.sp.to(self.dev).eval()

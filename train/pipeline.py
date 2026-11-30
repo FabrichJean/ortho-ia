@@ -214,12 +214,19 @@ def main():
     # ---------------- juge
     judge_out = os.path.join(OUT, "judge.pt")
     if CFG["judge_steps"] > 0:
+        # Petits jeux : on n'entraîne pas le juge sur quelques dizaines de phrases — on
+        # bascule sur le corpus Wikipédia FR local (train/train_judge.py, articles jamais
+        # utilisés pour les tests). C'est ce qui rend l'entraînement long réellement utile.
+        use_corpus = len(sents) < 5000
+        quot = "0.15" if use_corpus else ("0.3" if sents else "1.0")
         cmd = [py, "-u", "train/train_judge.py", "--init", os.path.join(base, "judge.pt"), "--steps", str(CFG["judge_steps"]), "--lr", "8e-5", "--seed", "1",
-               "--out", os.path.join(JD, "judge"), "--quot", "0.3" if sents else "1.0", "--heavy", "0.15", "--multi", "0.1", "--agree", "0.3", "--apos", "0.3"]
-        if sents:
+               "--out", os.path.join(JD, "judge"), "--quot", quot, "--heavy", "0.15", "--multi", "0.1", "--agree", "0.3", "--apos", "0.3"]
+        if sents and not use_corpus:
             cmd += ["--sentences", os.path.join(JD, "sentences.jsonl")]
         if pairs:
             cmd += ["--pairs", os.path.join(JD, "pairs_train.jsonl"), "--pairs-frac", "0.35"]
+        if use_corpus:
+            stage("judge").update(detail="corpus Wikipédia local (jeu trop petit pour affiner seul)")
         run(cmd, "judge", "spell", CFG["judge_steps"], "judge")
         export(os.path.join(JD, "judge", "ckpt.pt"), judge_out)
     else:

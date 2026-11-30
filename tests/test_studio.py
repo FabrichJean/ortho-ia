@@ -9,6 +9,11 @@ os.environ["ORTHO_STUDIO"] = tempfile.mkdtemp(prefix="ortho_studio_test_")  # av
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from ortho import studio  # noqa: E402
 
+# Si ortho.studio a déjà été importé (par ex. via app.server dans un autre test),
+# STUDIO a été figé sur le vrai dossier studio/ : on force le dossier temporaire,
+# sans quoi les versions de test écriraient « x » dans les vrais poids (lien dur).
+studio.STUDIO = os.environ["ORTHO_STUDIO"]
+
 TEXT = "\n\n".join(" ".join(f"Le chat dort sur le canapé numéro {i} et la maison est calme ce soir. Les enfants jouent dans le jardin avec leurs amis." for i in range(k, k + 3)) for k in range(0, 90, 3))
 
 
@@ -44,6 +49,7 @@ class TestDatasets(unittest.TestCase):
         self.assertEqual(e["lm_steps"], 0)       # jeu trop petit pour le modèle de langage
         self.assertEqual(e["judge_steps"], 800)
         self.assertGreater(studio.estimate([m["id"]], "approfondi")["judge_steps"], 800)
+        self.assertGreater(studio.estimate([m["id"]], "long")["judge_steps"], 8000)
 
 
 class TestVersions(unittest.TestCase):

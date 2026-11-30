@@ -95,9 +95,11 @@ def _init():
         return
     vd = p("versions", "v1")
     os.makedirs(vd, exist_ok=True)
-    _link(os.path.join(wd, "lm.pt"), os.path.join(vd, "lm.pt"))
-    _link(os.path.join(wd, "judge.pt"), os.path.join(vd, "judge.pt"))
-    _link(os.path.join(DATA, "lexicon.json"), os.path.join(vd, "lexicon.json"))
+    # Copie (et non lien dur) : la version v1 ne doit jamais partager d'inode
+    # avec weights/ ou le lexique vivant, sinon toute écriture dans la version
+    # (test, nettoyage) tronquerait les poids réellement utilisés.
+    for src in (os.path.join(wd, "lm.pt"), os.path.join(wd, "judge.pt"), os.path.join(DATA, "lexicon.json")):
+        shutil.copy2(src, os.path.join(vd, os.path.basename(src)))
     _write(os.path.join(vd, "manifest.json"), {
         "id": "v1", "name": "Version de départ", "parent": None, "created": _now(), "status": "base", "datasets": [],
         "params": {"note": "poids fournis (modèle de langage 20 000 pas sur Wikipédia FR + juge v4)"},
@@ -435,11 +437,16 @@ def delete_dataset(did):
 
 # =============================================================== entraînement (jobs)
 def estimate(datasets, intensity="standard", opts=None):
-    """Étapes et durée estimée pour la configuration donnée."""
+    """Étapes et durée estimée pour la configuration donnée.
+
+    Intensités : leger (0,5×), standard (1×), approfondi (2×), long (12× —
+    entraînement long pour corriger les fautes que le juge court n'attrape pas,
+    p. ex. la restauration des accents sur les mots fréquents).
+    """
     opts = opts or {}
     ds = [d for d in list_datasets() if d["id"] in datasets]
     toks = sum(d.get("tokens", 0) for d in ds if d["kind"] == "text" and d.get("usable_lm"))
-    mult = {"leger": 0.5, "standard": 1.0, "approfondi": 2.0}.get(intensity, 1.0)
+    mult = {"leger": 0.5, "standard": 1.0, "approfondi": 2.0, "long": 12.0}.get(intensity, 1.0)
     lm = 0
     if opts.get("lm", True) and toks:
         lm = int(max(50, min(1500, 3 * toks / 16384)) * mult)
